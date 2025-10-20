@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Slides</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h2 {
+      margin-bottom: 40px;
+    }
+    button {
+      margin: 10px;
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background-color: #0078d7;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #005ea3;
+    }
+    .controls {
+      display: flex;
+      gap: 20px;
+    }
+    .footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎮 Navegador de slides remoto</h2>
+
+  <div class="controls">
+    <button onclick="enviarComando('play')">▶️ Play</button>
+    <button onclick="enviarComando('previous')">⏪ Voltar</button>
+    <button onclick="enviarComando('next')">⏩ Próximo</button>
+  </div>
+
+  <button onclick="desconectar()" style="margin-top:40px;background-color:#d9534f;">🔌 Desconectar</button>
+
+  <div class="footer">
+    Conectado a: <span id="ipDisplay"></span>
+  </div>
+
+  <script>
+    const serverIp = localStorage.getItem('serverIp');
+
+    if (!serverIp) {
+      // Se não houver IP salvo, volta para a tela inicial
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('ipDisplay').textContent = serverIp;
+
+    async function enviarComando(comando) {
+	 
+		const response = await fetch(`http://${serverIp}:5000/${comando}`, { method: 'POST' });
+
+
+
+}
+
+
+    function desconectar() {
+      localStorage.removeItem('serverIp');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

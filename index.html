@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Conectar ao Servidor</title>
+  <style>
+    body {
+      background-color: #1e1e1e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+    }
+    input {
+      width: 250px;
+      text-align: center;
+    }
+    button {
+      cursor: pointer;
+      background-color: #0078d7;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #005ea3;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎯 Controle remoto de Slides</h1>
+  <p>Digite o IP da máquina com PowerPoint:</p>
+
+  <input type="text" id="serverIp" placeholder="Ex: 192.168.0.10" />
+  <button onclick="conectar()">Conectar</button>
+
+  <script>
+  function conectar() {
+    const ip = document.getElementById('serverIp').value.trim();
+    if (!ip) {
+      alert('Digite o IP do servidor!');
+      return;
+    }
+    localStorage.setItem('serverIp', ip);
+    window.location.href = 'slideremote.html';
+  }
+
+  // Se quiser, pode preencher o campo com IP antigo, mas NÃO redireciona automaticamente
+  const ipSalvo = localStorage.getItem('serverIp');
+  if (ipSalvo) {
+    document.getElementById('serverIp').value = ipSalvo;
+  }
+</script>
+</body>
+</html>
